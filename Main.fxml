@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.resturant.restaurantapp.MainController"
+            prefWidth="860" prefHeight="620"
+            style="-fx-background-color: #111318;">
+    <top>
+        <VBox style="-fx-background-color: #1a1d27; -fx-border-color: #2a2d3e;
+                     -fx-border-width: 0 0 1 0;">
+            <padding><Insets top="18" right="30" bottom="18" left="30"/></padding>
+            <Label text="Restaurant Ordering System"
+                   style="-fx-font-size: 22; -fx-font-weight: bold;
+                          -fx-text-fill: #ffffff;"/>
+            <Label text="Powered by JavaFX + SQL Server"
+                   style="-fx-font-size: 11; -fx-text-fill: #6b7280;"/>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="16" alignment="TOP_CENTER">
+            <padding><Insets top="20" right="24" bottom="10" left="24"/></padding>
+
+            <!-- LEFT: Menu Panel -->
+            <VBox spacing="12" prefWidth="390"
+                  style="-fx-background-color: #1a1d27; -fx-background-radius: 12;
+                         -fx-border-color: #2a2d3e; -fx-border-radius: 12;
+                         -fx-border-width: 1;">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <Label text="Menu"
+                       style="-fx-font-size: 15; -fx-font-weight: bold;
+                              -fx-text-fill: #ffffff;"/>
+                <Separator/>
+                <Label text="Select Item Type"
+                       style="-fx-font-size: 11; -fx-text-fill: #9ca3af;"/>
+                <ComboBox fx:id="itemTypeCombo"
+                          promptText="Choose: Food or Beverage"
+                          prefWidth="350" prefHeight="36"
+                          style="-fx-background-color: #252836; -fx-text-fill: #ffffff;"/>
+                <Label text="Available Items"
+                       style="-fx-font-size: 11; -fx-text-fill: #9ca3af;"/>
+                <ListView fx:id="menuListView" prefHeight="210"
+                          style="-fx-background-color: #252836; -fx-text-fill: #e5e7eb;"/>
+                <HBox spacing="10">
+                    <Button text="Add to Order"
+                            prefWidth="170" prefHeight="38"
+                            onAction="#handleAddToOrder"
+                            style="-fx-background-color: #f97316; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-background-radius: 8;
+                                   -fx-cursor: hand;"/>
+                    <Button text="Remove"
+                            prefWidth="160" prefHeight="38"
+                            onAction="#handleRemoveItem"
+                            style="-fx-background-color: #374151; -fx-text-fill: #d1d5db;
+                                   -fx-background-radius: 8; -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+
+            <!-- RIGHT: Order Panel -->
+            <VBox spacing="12" prefWidth="390"
+                  style="-fx-background-color: #1a1d27; -fx-background-radius: 12;
+                         -fx-border-color: #2a2d3e; -fx-border-radius: 12;
+                         -fx-border-width: 1;">
+                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                <Label text="Current Order"
+                       style="-fx-font-size: 15; -fx-font-weight: bold;
+                              -fx-text-fill: #ffffff;"/>
+                <Separator/>
+                <Label text="Order Items"
+                       style="-fx-font-size: 11; -fx-text-fill: #9ca3af;"/>
+                <ListView fx:id="orderListView" prefHeight="210"
+                          style="-fx-background-color: #252836; -fx-text-fill: #e5e7eb;"/>
+                <VBox spacing="6"
+                      style="-fx-background-color: #252836; -fx-background-radius: 8;
+                             -fx-border-color: #3d4155; -fx-border-radius: 8;
+                             -fx-border-width: 1;">
+                    <padding><Insets top="12" right="14" bottom="12" left="14"/></padding>
+                    <Label fx:id="totalLabel" text="Total:        0.00 SAR"
+                           style="-fx-font-size: 16; -fx-font-weight: bold;
+                                  -fx-text-fill: #f97316;"/>
+                    <Label fx:id="deliveryLabel" text="Delivery Fee: 0.00 SAR"
+                           style="-fx-font-size: 13; -fx-text-fill: #9ca3af;"/>
+                </VBox>
+                <HBox spacing="10">
+                    <Button text="Place Order"
+                            prefWidth="170" prefHeight="38"
+                            onAction="#handlePlaceOrder"
+                            style="-fx-background-color: #16a34a; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-background-radius: 8;
+                                   -fx-cursor: hand;"/>
+                    <Button text="Clear Order"
+                            prefWidth="160" prefHeight="38"
+                            onAction="#handleClearOrder"
+                            style="-fx-background-color: #374151; -fx-text-fill: #d1d5db;
+                                   -fx-background-radius: 8; -fx-cursor: hand;"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+
+    <bottom>
+        <HBox style="-fx-background-color: #1a1d27; -fx-border-color: #2a2d3e;
+                     -fx-border-width: 1 0 0 0;">
+            <padding><Insets top="10" right="24" bottom="10" left="24"/></padding>
+            <Label fx:id="statusLabel" text="Ready"
+                   style="-fx-text-fill: #9ca3af; -fx-font-size: 11;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
